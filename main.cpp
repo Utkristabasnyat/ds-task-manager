@@ -12,6 +12,20 @@ struct Task {
     bool completed;
 };
 
+void displayTasks(const vector<Task>& tasks) {
+    cout << "\n===== Task Management System =====" << endl;
+    cout << "Total tasks: " << tasks.size() << endl;
+
+    for (const Task& task : tasks) {
+        cout << "\nTask ID: " << task.id << endl;
+        cout << "Title: " << task.title << endl;
+        cout << "Category: " << task.category << endl;
+        cout << "Priority: " << task.priority << endl;
+        cout << "Completed: "
+             << (task.completed ? "Yes" : "No") << endl;
+    }
+}
+
 int main() {
     vector<Task> tasks = {
         {101, "Complete Calculus II Assignment Before Deadline", "Academic", 3, false},
@@ -39,17 +53,7 @@ int main() {
         {120, "Plan Weekly Responsibilities and Personal Appointments", "Personal", 2, false}
     };
 
-    cout << "===== Task Management System =====" << endl;
-    cout << "Total tasks: " << tasks.size() << endl;
-
-    for (const Task& task : tasks) {
-        cout << "\nTask ID: " << task.id << endl;
-        cout << "Title: " << task.title << endl;
-        cout << "Category: " << task.category << endl;
-        cout << "Priority: " << task.priority << endl;
-        cout << "Completed: "
-             << (task.completed ? "Yes" : "No") << endl;
-    }
+    displayTasks(tasks);
 
     return 0;
 }
