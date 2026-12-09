@@ -1,6 +1,7 @@
 
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 struct Task {
@@ -12,20 +13,43 @@ struct Task {
 };
 
 int main() {
-    Task firstTask;
+    vector<Task> tasks = {
+        {101, "Complete Calculus II Assignment Before Deadline", "Academic", 3, false},
+        {102, "Practice C++ Functions and Object-Oriented Programming", "Academic", 3, false},
+        {103, "Prepare Psychology Final Examination Study Notes", "Academic", 3, false},
+        {104, "Review Historical Documents for Course Assessment", "Academic", 2, false},
+        {105, "Test and Debug Data Structures Programming Project", "Academic", 3, false},
+        {106, "Review University Transfer Requirements and Deadlines", "Academic", 3, false},
+        {107, "Organize Course Materials and Assignment Submissions", "Academic", 2, false},
+        {108, "Complete Weekly Programming Practice Exercises", "Academic", 2, false},
+        {109, "Review College Emails for Academic Announcements", "Academic", 2, false},
+        {110, "Prepare Study Schedule for Upcoming Examinations", "Academic", 2, false},
 
-    firstTask.id = 101;
-    firstTask.title = "Finish Calculus homework";
-    firstTask.category = "College";
-    firstTask.priority = 3;
-    firstTask.completed = false;
+        {111, "Review Assigned Work Shifts and Duty Schedule", "Professional", 2, false},
+        {112, "Complete and Review Workplace Incident Reports", "Professional", 3, false},
+        {113, "Update Resume With Technical Skills and Projects", "Professional", 2, false},
+        {114, "Research Software Engineering Internship Requirements", "Professional", 2, false},
 
-    cout << "Task ID: " << firstTask.id << endl;
-    cout << "Title: " << firstTask.title << endl;
-    cout << "Category: " << firstTask.category << endl;
-    cout << "Priority: " << firstTask.priority << endl;
-    cout << "Completed: "
-         << (firstTask.completed ? "Yes" : "No") << endl;
+        {115, "Check Sister's Prescribed Medication Schedule", "Family", 3, false},
+        {116, "Arrange Transportation for Family Medical Appointments", "Family", 3, false},
+
+        {117, "Review Monthly Bills and Upcoming Payment Deadlines", "Personal", 3, false},
+        {118, "Complete Scheduled Exercise and Fitness Activities", "Personal", 2, false},
+        {119, "Purchase Groceries and Essential Household Supplies", "Household", 2, false},
+        {120, "Plan Weekly Responsibilities and Personal Appointments", "Personal", 2, false}
+    };
+
+    cout << "===== Task Management System =====" << endl;
+    cout << "Total tasks: " << tasks.size() << endl;
+
+    for (const Task& task : tasks) {
+        cout << "\nTask ID: " << task.id << endl;
+        cout << "Title: " << task.title << endl;
+        cout << "Category: " << task.category << endl;
+        cout << "Priority: " << task.priority << endl;
+        cout << "Completed: "
+             << (task.completed ? "Yes" : "No") << endl;
+    }
 
     return 0;
 }
