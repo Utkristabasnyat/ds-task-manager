@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <unordered_map>
+#include <queue>
 #include <limits>
 using namespace std;
 
@@ -12,6 +13,21 @@ struct Task {
     string category;
     int priority;
     bool completed;
+};
+
+struct PriorityEntry {
+    int priority;
+    int id;
+};
+
+struct ComparePriority {
+    bool operator()(const PriorityEntry& a,
+                    const PriorityEntry& b) const {
+        if (a.priority != b.priority) {
+            return a.priority < b.priority;
+        }
+        return a.id > b.id;
+    }
 };
 
 void displayTasks(const vector<Task>& tasks) {
@@ -113,6 +129,20 @@ int main() {
 
     cout << "Hash table initialized with "
          << taskIndex.size() << " task IDs." << endl;
+
+    // Store unfinished tasks by priority.
+    priority_queue<PriorityEntry,
+                   vector<PriorityEntry>,
+                   ComparePriority> priorityTasks;
+
+    for (const Task& task : tasks) {
+        if (!task.completed) {
+            priorityTasks.push({task.priority, task.id});
+        }
+    }
+
+    cout << "Priority queue initialized with "
+         << priorityTasks.size() << " unfinished tasks." << endl;
 
     int choice;
 
