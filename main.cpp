@@ -28,6 +28,43 @@ void displayTasks(const vector<Task>& tasks) {
     }
 }
 
+void searchTask(const vector<Task>& tasks,
+                const unordered_map<int, size_t>& taskIndex) {
+    int id;
+
+    cout << "\nEnter task ID to search: ";
+
+    if (!(cin >> id)) {
+        if (cin.eof()) {
+            return;
+        }
+
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid task ID. Please enter a number." << endl;
+        return;
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    auto result = taskIndex.find(id);
+
+    if (result == taskIndex.end()) {
+        cout << "\nNo task found with ID " << id << "." << endl;
+        return;
+    }
+
+    const Task& task = tasks[result->second];
+
+    cout << "\n===== TASK FOUND =====" << endl;
+    cout << "Task ID: " << task.id << endl;
+    cout << "Title: " << task.title << endl;
+    cout << "Category: " << task.category << endl;
+    cout << "Priority: " << task.priority << endl;
+    cout << "Completed: "
+         << (task.completed ? "Yes" : "No") << endl;
+}
+
 void displayMenu() {
     cout << "\n========== TASK MANAGEMENT SYSTEM ==========" << endl;
     cout << "1. Display all tasks" << endl;
@@ -103,6 +140,9 @@ int main() {
                 break;
 
             case 2:
+                searchTask(tasks, taskIndex);
+                break;
+
             case 3:
             case 4:
             case 5:
