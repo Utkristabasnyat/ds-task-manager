@@ -81,6 +81,37 @@ void searchTask(const vector<Task>& tasks,
          << (task.completed ? "Yes" : "No") << endl;
 }
 
+void viewHighestPriority(
+    const vector<Task>& tasks,
+    const unordered_map<int, size_t>& taskIndex,
+    const priority_queue<PriorityEntry,
+                         vector<PriorityEntry>,
+                         ComparePriority>& priorityTasks) {
+
+    if (priorityTasks.empty()) {
+        cout << "\nNo unfinished tasks available." << endl;
+        return;
+    }
+
+    int highestId = priorityTasks.top().id;
+    auto result = taskIndex.find(highestId);
+
+    if (result == taskIndex.end()) {
+        cout << "\nTask could not be found." << endl;
+        return;
+    }
+
+    const Task& task = tasks[result->second];
+
+    cout << "\n===== HIGHEST-PRIORITY UNFINISHED TASK =====" << endl;
+    cout << "Task ID: " << task.id << endl;
+    cout << "Title: " << task.title << endl;
+    cout << "Category: " << task.category << endl;
+    cout << "Priority: " << task.priority << endl;
+    cout << "Completed: "
+         << (task.completed ? "Yes" : "No") << endl;
+}
+
 void displayMenu() {
     cout << "\n========== TASK MANAGEMENT SYSTEM ==========" << endl;
     cout << "1. Display all tasks" << endl;
@@ -174,6 +205,9 @@ int main() {
                 break;
 
             case 3:
+                viewHighestPriority(tasks, taskIndex, priorityTasks);
+                break;
+
             case 4:
             case 5:
             case 6:
