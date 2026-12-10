@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <limits>
 using namespace std;
 
 struct Task {
@@ -71,7 +72,19 @@ int main() {
         displayMenu();
         cout << "Enter your choice: ";
 
-        cin >> choice;
+        if (!(cin >> choice)) {
+            if (cin.eof()) {
+                cout << "\nInput ended. Exiting program." << endl;
+                break;
+            }
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "\nInvalid input. Please enter a number from 1 to 7." << endl;
+            continue;
+        }
+
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
         switch (choice) {
             case 1:
