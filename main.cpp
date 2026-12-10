@@ -26,6 +26,18 @@ void displayTasks(const vector<Task>& tasks) {
     }
 }
 
+void displayMenu() {
+    cout << "\n========== TASK MANAGEMENT SYSTEM ==========" << endl;
+    cout << "1. Display all tasks" << endl;
+    cout << "2. Search task by ID" << endl;
+    cout << "3. View highest-priority task" << endl;
+    cout << "4. Mark a task as completed" << endl;
+    cout << "5. Undo last completion" << endl;
+    cout << "6. Add a new task" << endl;
+    cout << "7. Exit" << endl;
+    cout << "============================================" << endl;
+}
+
 int main() {
     vector<Task> tasks = {
         {101, "Complete Calculus II Assignment Before Deadline", "Academic", 3, false},
@@ -54,6 +66,7 @@ int main() {
     };
 
     displayTasks(tasks);
+    displayMenu();
 
     return 0;
 }
