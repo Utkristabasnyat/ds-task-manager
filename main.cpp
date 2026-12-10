@@ -65,8 +65,35 @@ int main() {
         {120, "Plan Weekly Responsibilities and Personal Appointments", "Personal", 2, false}
     };
 
-    displayTasks(tasks);
-    displayMenu();
+    int choice;
+
+    while (true) {
+        displayMenu();
+        cout << "Enter your choice: ";
+
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                displayTasks(tasks);
+                break;
+
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+                cout << "\nComing soon." << endl;
+                break;
+
+            case 7:
+                cout << "\nThank you for using Task Management System!" << endl;
+                return 0;
+
+            default:
+                cout << "\nInvalid choice. Please select 1 to 7." << endl;
+        }
+    }
 
     return 0;
 }
