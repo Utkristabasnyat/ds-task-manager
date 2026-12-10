@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <unordered_map>
 #include <limits>
 using namespace std;
 
@@ -65,6 +66,16 @@ int main() {
         {119, "Purchase Groceries and Essential Household Supplies", "Household", 2, false},
         {120, "Plan Weekly Responsibilities and Personal Appointments", "Personal", 2, false}
     };
+
+    // Map each task ID to its position in the vector.
+    unordered_map<int, size_t> taskIndex;
+
+    for (size_t i = 0; i < tasks.size(); i++) {
+        taskIndex[tasks[i].id] = i;
+    }
+
+    cout << "Hash table initialized with "
+         << taskIndex.size() << " task IDs." << endl;
 
     int choice;
 
