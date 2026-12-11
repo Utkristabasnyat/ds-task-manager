@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include <queue>
 #include <stack>
+#include <sstream>
 #include <limits>
 using namespace std;
 
@@ -48,21 +49,20 @@ void displayTasks(const vector<Task>& tasks) {
 void searchTask(const vector<Task>& tasks,
                 const unordered_map<int, size_t>& taskIndex) {
     int id;
+    string input;
+    string extra;
 
     cout << "\nEnter task ID to search: ";
-
-    if (!(cin >> id)) {
-        if (cin.eof()) {
-            return;
-        }
-
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid task ID. Please enter a number." << endl;
+    if (!getline(cin, input)) {
         return;
     }
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    stringstream ss(input);
+
+    if (!(ss >> id) || (ss >> extra)) {
+        cout << "Invalid task ID. Please enter a number." << endl;
+        return;
+    }
 
     auto result = taskIndex.find(id);
 
@@ -117,17 +117,20 @@ void completeTask(vector<Task>& tasks,
                   const unordered_map<int, size_t>& taskIndex,
                   stack<int>& completionHistory) {
     int id;
+    string input;
+    string extra;
 
     cout << "\nEnter task ID to complete: ";
-
-    if (!(cin >> id)) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid task ID." << endl;
+    if (!getline(cin, input)) {
         return;
     }
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    stringstream ss(input);
+
+    if (!(ss >> id) || (ss >> extra)) {
+        cout << "Invalid task ID." << endl;
+        return;
+    }
 
     auto result = taskIndex.find(id);
 
