@@ -112,6 +112,40 @@ void viewHighestPriority(
          << (task.completed ? "Yes" : "No") << endl;
 }
 
+// Mark a task as completed using its ID.
+void completeTask(vector<Task>& tasks,
+                  const unordered_map<int, size_t>& taskIndex) {
+    int id;
+
+    cout << "\nEnter task ID to complete: ";
+
+    if (!(cin >> id)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid task ID." << endl;
+        return;
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    auto result = taskIndex.find(id);
+
+    if (result == taskIndex.end()) {
+        cout << "Task not found." << endl;
+        return;
+    }
+
+    Task& task = tasks[result->second];
+
+    if (task.completed) {
+        cout << "Task is already completed." << endl;
+        return;
+    }
+
+    task.completed = true;
+    cout << "Task " << id << " marked as completed." << endl;
+}
+
 void displayMenu() {
     cout << "\n========== TASK MANAGEMENT SYSTEM ==========" << endl;
     cout << "1. Display all tasks" << endl;
@@ -209,6 +243,9 @@ int main() {
                 break;
 
             case 4:
+                completeTask(tasks, taskIndex);
+                break;
+
             case 5:
             case 6:
                 cout << "\nComing soon." << endl;
