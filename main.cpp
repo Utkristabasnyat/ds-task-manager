@@ -148,7 +148,6 @@ void completeTask(vector<Task>& tasks,
     cout << "Task " << id << " marked as completed." << endl;
 }
 
-// Undo the most recent task completion.
 void undoLastCompletion(vector<Task>& tasks,
                         const unordered_map<int, size_t>& taskIndex,
                         stack<int>& completionHistory) {
@@ -166,6 +165,57 @@ void undoLastCompletion(vector<Task>& tasks,
         tasks[result->second].completed = false;
         cout << "\nTask " << id << " completion undone." << endl;
     }
+}
+
+// Add a new task to the vector, hash table, and priority queue.
+void addTask(vector<Task>& tasks,
+             unordered_map<int, size_t>& taskIndex,
+             priority_queue<PriorityEntry,
+                            vector<PriorityEntry>,
+                            ComparePriority>& priorityTasks) {
+    string title;
+    string category;
+    int priority;
+
+    cout << "\nEnter task title: ";
+    getline(cin, title);
+
+    if (title.empty()) {
+        cout << "Task title cannot be empty." << endl;
+        return;
+    }
+
+    cout << "Enter task category: ";
+    getline(cin, category);
+
+    if (category.empty()) {
+        cout << "Task category cannot be empty." << endl;
+        return;
+    }
+
+    cout << "Enter priority (1=Low, 2=Medium, 3=High): ";
+
+    if (!(cin >> priority)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid priority." << endl;
+        return;
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    if (priority < 1 || priority > 3) {
+        cout << "Priority must be between 1 and 3." << endl;
+        return;
+    }
+
+    int newId = tasks.back().id + 1;
+
+    tasks.push_back({newId, title, category, priority, false});
+    taskIndex[newId] = tasks.size() - 1;
+    priorityTasks.push({priority, newId});
+
+    cout << "\nTask " << newId << " added successfully." << endl;
 }
 
 void displayMenu() {
@@ -276,7 +326,7 @@ int main() {
                 break;
 
             case 6:
-                cout << "\nComing soon." << endl;
+                addTask(tasks, taskIndex, priorityTasks);
                 break;
 
             case 7:
