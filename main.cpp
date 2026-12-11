@@ -184,7 +184,9 @@ void addTask(vector<Task>& tasks,
     int priority;
 
     cout << "\nEnter task title: ";
-    getline(cin, title);
+    if (!getline(cin, title)) {
+        return;
+    }
 
     if (title.find_first_not_of(" \t\r\n\v\f") == string::npos) {
         cout << "Task title cannot be empty." << endl;
@@ -192,7 +194,9 @@ void addTask(vector<Task>& tasks,
     }
 
     cout << "Enter task category: ";
-    getline(cin, category);
+    if (!getline(cin, category)) {
+        return;
+    }
 
     if (category.find_first_not_of(" \t\r\n\v\f") == string::npos) {
         cout << "Task category cannot be empty." << endl;
