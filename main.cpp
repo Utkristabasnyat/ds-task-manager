@@ -301,11 +301,7 @@ int main() {
                    vector<PriorityEntry>,
                    ComparePriority> priorityTasks;
 
-    for (const Task& task : tasks) {
-        if (!task.completed) {
-            priorityTasks.push({task.priority, task.id});
-        }
-    }
+    updatePriorityQueue(tasks, priorityTasks);
 
     cout << "Priority queue initialized with "
          << priorityTasks.size() << " unfinished tasks." << endl;
