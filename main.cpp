@@ -113,7 +113,7 @@ void viewHighestPriority(
          << (task.completed ? "Yes" : "No") << endl;
 }
 
-void completeTask(vector<Task>& tasks,
+bool completeTask(vector<Task>& tasks,
                   const unordered_map<int, size_t>& taskIndex,
                   stack<int>& completionHistory) {
     int id;
@@ -122,41 +122,42 @@ void completeTask(vector<Task>& tasks,
 
     cout << "\nEnter task ID to complete: ";
     if (!getline(cin, input)) {
-        return;
+        return false;
     }
 
     stringstream ss(input);
 
     if (!(ss >> id) || (ss >> extra)) {
         cout << "Invalid task ID." << endl;
-        return;
+        return false;
     }
 
     auto result = taskIndex.find(id);
 
     if (result == taskIndex.end()) {
         cout << "Task not found." << endl;
-        return;
+        return false;
     }
 
     Task& task = tasks[result->second];
 
     if (task.completed) {
         cout << "Task is already completed." << endl;
-        return;
+        return false;
     }
 
     task.completed = true;
     completionHistory.push(id);
     cout << "Task " << id << " marked as completed." << endl;
+    return true;
 }
 
-void undoLastCompletion(vector<Task>& tasks,
+bool undoLastCompletion(vector<Task>& tasks,
                         const unordered_map<int, size_t>& taskIndex,
                         stack<int>& completionHistory) {
     if (completionHistory.empty()) {
         cout << "\nNo completion to undo." << endl;
-        return;
+        return false;
     }
 
     int id = completionHistory.top();
@@ -167,7 +168,10 @@ void undoLastCompletion(vector<Task>& tasks,
     if (result != taskIndex.end()) {
         tasks[result->second].completed = false;
         cout << "\nTask " << id << " completion undone." << endl;
+        return true;
     }
+
+    return false;
 }
 
 void addTask(vector<Task>& tasks,
@@ -345,13 +349,15 @@ int main() {
                 break;
 
             case 4:
-                completeTask(tasks, taskIndex, completionHistory);
-                updatePriorityQueue(tasks, priorityTasks);
+                 if (completeTask(tasks, taskIndex, completionHistory)) {
+                 updatePriorityQueue(tasks, priorityTasks);
+                }
                 break;
 
             case 5:
-                undoLastCompletion(tasks, taskIndex, completionHistory);
+                if (undoLastCompletion(tasks, taskIndex, completionHistory)) {
                 updatePriorityQueue(tasks, priorityTasks);
+                }
                 break;
 
             case 6:
