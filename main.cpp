@@ -4,6 +4,7 @@
 #include <vector>
 #include <unordered_map>
 #include <queue>
+#include <stack>
 #include <limits>
 using namespace std;
 
@@ -112,9 +113,9 @@ void viewHighestPriority(
          << (task.completed ? "Yes" : "No") << endl;
 }
 
-// Mark a task as completed using its ID.
 void completeTask(vector<Task>& tasks,
-                  const unordered_map<int, size_t>& taskIndex) {
+                  const unordered_map<int, size_t>& taskIndex,
+                  stack<int>& completionHistory) {
     int id;
 
     cout << "\nEnter task ID to complete: ";
@@ -143,7 +144,28 @@ void completeTask(vector<Task>& tasks,
     }
 
     task.completed = true;
+    completionHistory.push(id);
     cout << "Task " << id << " marked as completed." << endl;
+}
+
+// Undo the most recent task completion.
+void undoLastCompletion(vector<Task>& tasks,
+                        const unordered_map<int, size_t>& taskIndex,
+                        stack<int>& completionHistory) {
+    if (completionHistory.empty()) {
+        cout << "\nNo completion to undo." << endl;
+        return;
+    }
+
+    int id = completionHistory.top();
+    completionHistory.pop();
+
+    auto result = taskIndex.find(id);
+
+    if (result != taskIndex.end()) {
+        tasks[result->second].completed = false;
+        cout << "\nTask " << id << " completion undone." << endl;
+    }
 }
 
 void displayMenu() {
@@ -209,6 +231,9 @@ int main() {
     cout << "Priority queue initialized with "
          << priorityTasks.size() << " unfinished tasks." << endl;
 
+    // Store task IDs in order of completion.
+    stack<int> completionHistory;
+
     int choice;
 
     while (true) {
@@ -243,10 +268,13 @@ int main() {
                 break;
 
             case 4:
-                completeTask(tasks, taskIndex);
+                completeTask(tasks, taskIndex, completionHistory);
                 break;
 
             case 5:
+                undoLastCompletion(tasks, taskIndex, completionHistory);
+                break;
+
             case 6:
                 cout << "\nComing soon." << endl;
                 break;
