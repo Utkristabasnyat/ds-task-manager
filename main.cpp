@@ -195,16 +195,21 @@ void addTask(vector<Task>& tasks,
         return;
     }
 
-    cout << "Enter priority (1=Low, 2=Medium, 3=High): ";
+    // Read the whole priority input to reject extra characters.
+    string input;
+    string extra;
 
-    if (!(cin >> priority)) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid priority." << endl;
+    cout << "Enter priority (1=Low, 2=Medium, 3=High): ";
+    if (!getline(cin, input)) {
         return;
     }
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    stringstream ss(input);
+
+    if (!(ss >> priority) || (ss >> extra)) {
+        cout << "Invalid priority." << endl;
+        return;
+    }
 
     if (priority < 1 || priority > 3) {
         cout << "Priority must be between 1 and 3." << endl;
@@ -308,21 +313,23 @@ int main() {
 
     while (true) {
         displayMenu();
+
+        // Read the entire menu input to reject values like 3abc.
+        string input;
+        string extra;
+
         cout << "Enter your choice: ";
+        if (!getline(cin, input)) {
+            cout << "\nInput ended. Exiting program." << endl;
+            break;
+        }
 
-        if (!(cin >> choice)) {
-            if (cin.eof()) {
-                cout << "\nInput ended. Exiting program." << endl;
-                break;
-            }
+        stringstream ss(input);
 
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        if (!(ss >> choice) || (ss >> extra)) {
             cout << "\nInvalid input. Please enter a number from 1 to 7." << endl;
             continue;
         }
-
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
         switch (choice) {
             case 1:
