@@ -167,7 +167,6 @@ void undoLastCompletion(vector<Task>& tasks,
     }
 }
 
-// Add a new task to the vector, hash table, and priority queue.
 void addTask(vector<Task>& tasks,
              unordered_map<int, size_t>& taskIndex,
              priority_queue<PriorityEntry,
@@ -216,6 +215,24 @@ void addTask(vector<Task>& tasks,
     priorityTasks.push({priority, newId});
 
     cout << "\nTask " << newId << " added successfully." << endl;
+}
+
+// Rebuild the queue with unfinished tasks only.
+void updatePriorityQueue(
+    const vector<Task>& tasks,
+    priority_queue<PriorityEntry,
+                   vector<PriorityEntry>,
+                   ComparePriority>& priorityTasks) {
+
+    while (!priorityTasks.empty()) {
+        priorityTasks.pop();
+    }
+
+    for (const Task& task : tasks) {
+        if (!task.completed) {
+            priorityTasks.push({task.priority, task.id});
+        }
+    }
 }
 
 void displayMenu() {
@@ -319,10 +336,12 @@ int main() {
 
             case 4:
                 completeTask(tasks, taskIndex, completionHistory);
+                updatePriorityQueue(tasks, priorityTasks);
                 break;
 
             case 5:
                 undoLastCompletion(tasks, taskIndex, completionHistory);
+                updatePriorityQueue(tasks, priorityTasks);
                 break;
 
             case 6:
